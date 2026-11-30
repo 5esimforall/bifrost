@@ -1,11 +1,11 @@
 // @ts-check
 
 /**
- * @typedef {import('../types/bridge.d.ts').DropTargetClassLike} DropTargetClassLike
+ * @typedef {import('../types/bifrost.d.ts').DropTargetClassLike} DropTargetClassLike
  */
 /**
  * @template TMatch
- * @typedef {import('../types/bridge.d.ts').DropInterceptorOptions<TMatch>} DropInterceptorOptions
+ * @typedef {import('../types/bifrost.d.ts').DropInterceptorOptions<TMatch>} DropInterceptorOptions
  */
 
 /**
@@ -86,7 +86,7 @@ export function installDocumentDropInterceptor(options) {
        * @param {Record<string, unknown>} data
        * @param {Record<string, unknown>} [dropOptions]
        */
-      const wrappedFromDropData = async function virtualBridgeFromDropData(data, dropOptions) {
+      const wrappedFromDropData = async function bifrostFromDropData(data, dropOptions) {
         const matched = match(data, docType, this);
         if (!matched) {
           return originalFromDropData.call(this, data, dropOptions);

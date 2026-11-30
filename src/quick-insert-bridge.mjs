@@ -1,11 +1,11 @@
 // @ts-check
 
 /**
- * @typedef {import('../types/bridge.d.ts').QuickInsertApiLike} QuickInsertApiLike
- * @typedef {import('../types/bridge.d.ts').QuickInsertBridge} QuickInsertBridge
- * @typedef {import('../types/bridge.d.ts').QuickInsertBridgeOptions} QuickInsertBridgeOptions
- * @typedef {import('../types/bridge.d.ts').QuickInsertSearchLibLike} QuickInsertSearchLibLike
- * @typedef {import('../types/bridge.d.ts').VirtualSearchItemSpec} VirtualSearchItemSpec
+ * @typedef {import('../types/bifrost.d.ts').QuickInsertApiLike} QuickInsertApiLike
+ * @typedef {import('../types/bifrost.d.ts').QuickInsertBridge} QuickInsertBridge
+ * @typedef {import('../types/bifrost.d.ts').QuickInsertBridgeOptions} QuickInsertBridgeOptions
+ * @typedef {import('../types/bifrost.d.ts').QuickInsertSearchLibLike} QuickInsertSearchLibLike
+ * @typedef {import('../types/bifrost.d.ts').VirtualSearchItemSpec} VirtualSearchItemSpec
  */
 
 export class FallbackSearchItemBase {
@@ -39,7 +39,7 @@ export function detectCompendiumSearchItemBase(searchLib, options = {}) {
       ? /** @type {Record<string, unknown> | undefined} */ (row.item)
       : /** @type {Record<string, unknown> | undefined} */ (row);
     if (!item || typeof item !== "object") continue;
-    if (item.__virtualBridge === true) continue;
+    if (item.__bifrost === true) continue;
     if (markerProp && markerProp in item) continue;
     if (typeof isForeignItem === "function" && isForeignItem(item)) continue;
     const ctor = item.constructor;
@@ -105,7 +105,7 @@ export function createQuickInsertBridge(options) {
     const BaseCtor = detectedBase ?? FallbackSearchItemBase;
     cachedCompendiumBase = detectedBase;
 
-    cachedItemClass = class VirtualBridgeSearchItem extends BaseCtor {
+    cachedItemClass = class BifrostSearchItem extends BaseCtor {
       /** @param {VirtualSearchItemSpec} spec */
       constructor(spec) {
         const packLabel = spec.packLabel || spec.collection;
@@ -155,7 +155,7 @@ export function createQuickInsertBridge(options) {
         this.system = spec.system;
         if (spec.flags !== undefined) this.flags = spec.flags;
         if (spec._stats !== undefined) this._stats = spec._stats;
-        this.__virtualBridge = true;
+        this.__bifrost = true;
         /** @type {Record<string, unknown>} */ (this)[markerProp] = true;
         if (spec.extraProps && typeof spec.extraProps === "object") {
           Object.assign(this, spec.extraProps);

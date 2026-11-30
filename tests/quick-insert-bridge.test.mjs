@@ -57,11 +57,11 @@ function makeSpec(id, name, revisionKey = "r1") {
   };
 }
 
-test("detectCompendiumSearchItemBase ignores foreign __virtualBridge subclasses", () => {
+test("detectCompendiumSearchItemBase ignores foreign __bifrost subclasses", () => {
   class ForeignVirtualItem extends FakeCompendiumSearchItem {
     constructor(pack, item) {
       super(pack, item);
-      this.__virtualBridge = true;
+      this.__bifrost = true;
       this.coldFish = true;
     }
   }
@@ -105,7 +105,7 @@ test("createQuickInsertBridge handles incremental sync, revision updates, search
   const injected1 = activeSearchLib.index.everything.map(r => r.item).filter(i => i.neptunium);
   assert.equal(injected1.length, 2);
   assert.equal(injected1[0] instanceof FakeCompendiumSearchItem, true);
-  assert.equal(injected1[0].__virtualBridge, true);
+  assert.equal(injected1[0].__bifrost, true);
   assert.equal(injected1[0].name, "火球术");
   assert.deepEqual(await injected1[0].show(), { shown: "sp1" });
   assert.equal(injected1[0].tagline, "PHB'14");

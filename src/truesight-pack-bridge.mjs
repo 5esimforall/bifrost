@@ -1,13 +1,13 @@
 // @ts-check
 
 /**
- * @typedef {import('../types/bridge.d.ts').TruesightCatalogApiLike} TruesightCatalogApiLike
- * @typedef {import('../types/bridge.d.ts').TruesightPackBridge} TruesightPackBridge
- * @typedef {import('../types/bridge.d.ts').TruesightPackBridgeOptions} TruesightPackBridgeOptions
- * @typedef {import('../types/bridge.d.ts').TruesightPublicationInputLike} TruesightPublicationInputLike
- * @typedef {import('../types/bridge.d.ts').TruesightSyncResult} TruesightSyncResult
- * @typedef {import('../types/bridge.d.ts').VirtualPackLike} VirtualPackLike
- * @typedef {import('../types/bridge.d.ts').VirtualPackSpec} VirtualPackSpec
+ * @typedef {import('../types/bifrost.d.ts').TruesightCatalogApiLike} TruesightCatalogApiLike
+ * @typedef {import('../types/bifrost.d.ts').TruesightPackBridge} TruesightPackBridge
+ * @typedef {import('../types/bifrost.d.ts').TruesightPackBridgeOptions} TruesightPackBridgeOptions
+ * @typedef {import('../types/bifrost.d.ts').TruesightPublicationInputLike} TruesightPublicationInputLike
+ * @typedef {import('../types/bifrost.d.ts').TruesightSyncResult} TruesightSyncResult
+ * @typedef {import('../types/bifrost.d.ts').VirtualPackLike} VirtualPackLike
+ * @typedef {import('../types/bifrost.d.ts').VirtualPackSpec} VirtualPackSpec
  */
 
 /**

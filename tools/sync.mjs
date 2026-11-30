@@ -13,7 +13,7 @@ export const SHARED_SOURCE_FILES = Object.freeze([
 
 export const DEFAULT_SOURCE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const TYPES_IMPORT_RE = /import\((['"])\.\.\/types\/bridge\.d\.ts\1\)/g;
+const TYPES_IMPORT_RE = /import\((['"])\.\.\/types\/bifrost\.d\.ts\1\)/g;
 
 /**
  * Compute normalized POSIX relative import path from `sharedDirRel` to `typesFileRel`.
@@ -40,25 +40,25 @@ function computeTypesImportPath(sharedDirRel, typesFileRel) {
  * }} options
  * @returns {Promise<{ updated: string[], checked: string[] }>}
  */
-export async function syncVirtualBridge({
+export async function syncBifrost({
   sourceRoot = DEFAULT_SOURCE_ROOT,
   consumerRoot,
   sharedDirRel = "module/scripts/shared",
-  typesFileRel = "types/shared/virtual-bridge.d.ts",
+  typesFileRel = "types/shared/bifrost.d.ts",
   files = SHARED_SOURCE_FILES,
   check = false,
 }) {
   if (!consumerRoot) {
-    throw new Error("syncVirtualBridge requires consumerRoot");
+    throw new Error("syncBifrost requires consumerRoot");
   }
 
   const typesImportRel = computeTypesImportPath(sharedDirRel, typesFileRel);
   /** @type {Array<{ target: string, content: string }>} */
   const planned = [];
 
-  const typesSource = await readFile(join(sourceRoot, "types", "bridge.d.ts"), "utf8");
+  const typesSource = await readFile(join(sourceRoot, "types", "bifrost.d.ts"), "utf8");
   const typesGenerated =
-    "// Generated from fvtt-virtual-bridge/types/bridge.d.ts. Edit the source, then run pnpm run sync:shared.\n"
+    "// Generated from bifrost/types/bifrost.d.ts. Edit the source, then run pnpm run sync:shared.\n"
     + typesSource;
   planned.push({
     target: join(consumerRoot, typesFileRel),
@@ -69,7 +69,7 @@ export async function syncVirtualBridge({
     const source = await readFile(join(sourceRoot, "src", file), "utf8");
     const rewritten = source.replace(TYPES_IMPORT_RE, `import($1${typesImportRel}$1)`);
     const generated =
-      `// Generated from fvtt-virtual-bridge/src/${file}. Edit the source, then run pnpm run sync:shared.\n`
+      `// Generated from bifrost/src/${file}. Edit the source, then run pnpm run sync:shared.\n`
       + rewritten;
     planned.push({
       target: join(consumerRoot, sharedDirRel, file),
@@ -100,7 +100,7 @@ export async function syncVirtualBridge({
 
   if (check && stale.length > 0) {
     throw new Error(
-      `Stale shared virtual-bridge files (${stale.join(", ")}); run pnpm run sync:shared`,
+      `Stale shared bifrost files (${stale.join(", ")}); run pnpm run sync:shared`,
     );
   }
 

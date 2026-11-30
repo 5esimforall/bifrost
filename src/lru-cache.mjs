@@ -1,13 +1,13 @@
 // @ts-check
 
 /**
- * @typedef {import('../types/bridge.d.ts').LruCacheOptions} LruCacheOptions
- * @typedef {import('../types/bridge.d.ts').LruCacheStats} LruCacheStats
+ * @typedef {import('../types/bifrost.d.ts').LruCacheOptions} LruCacheOptions
+ * @typedef {import('../types/bifrost.d.ts').LruCacheStats} LruCacheStats
  */
 
 /**
  * @template T
- * @typedef {import('../types/bridge.d.ts').LruShardCache<T>} LruShardCache
+ * @typedef {import('../types/bifrost.d.ts').LruShardCache<T>} LruShardCache
  */
 
 /**

@@ -1,5 +1,5 @@
 {
-  "name": "fvtt-virtual-bridge",
+  "name": "bifrost",
   "private": true,
   "type": "module",
   "scripts": {

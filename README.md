@@ -1,4 +1,4 @@
-# fvtt-virtual-bridge
+# Bifrost（彩虹桥）
 
 面向 Foundry V13 按需内容模组（[Cold Fish](../cold-fish/DESIGN.md)、[Neptunium](../neptunium/DESIGN.md)）的纯 ESM 共享机制层与单向同步校验工具。
 
@@ -12,7 +12,7 @@
 | `src/quick-insert-bridge.mjs` | Quick Insert 虚拟检索条目增量同步与 `CompendiumSearchItem` 基类适配 |
 | `src/truesight-pack-bridge.mjs` | Truesight 只读虚拟合集与出版物提供方桥接 |
 | `src/drop-interceptor.mjs` | Foundry `Document.fromDropData` 幂等链式拦截器 |
-| `types/bridge.d.ts` | 纯结构化类型契约（随同步生成至下游 `types/shared/virtual-bridge.d.ts`） |
+| `types/bifrost.d.ts` | 纯结构化类型契约（随同步生成至下游 `types/shared/bifrost.d.ts`） |
 | `tools/sync.mjs` | 下游同步与漂移校验工具 |
 | `tools/check.mjs` | 语法与同步自检入口 |
 | `tests/` | `node --test` 单元测试 |

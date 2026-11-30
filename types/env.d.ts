@@ -1,4 +1,4 @@
-// Local ambient declarations used only when typechecking fvtt-virtual-bridge itself.
+// Local ambient declarations used only when typechecking bifrost itself.
 // Consumer modules provide Foundry globals via fvtt-types.
 declare const game: unknown;
 declare const CONFIG: unknown;

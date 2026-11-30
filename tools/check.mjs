@@ -34,4 +34,4 @@ for (const subdir of ["src", "tools", "tests"]) {
   }
 }
 
-console.log(`Checked syntax for ${count} JavaScript files in fvtt-virtual-bridge`);
+console.log(`Checked syntax for ${count} JavaScript files in bifrost`);
