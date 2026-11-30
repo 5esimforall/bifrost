@@ -81,3 +81,87 @@ test("createTruesightPackBridge registers publications before packs and supports
   assert.deepEqual(noopBridge.sync({ enabled: true, packs: [] }), { registered: false, publicationCount: 0 });
   noopBridge.clear();
 });
+
+test("createTruesightPackBridge propagates valid delivery tiers without mutating caller metadata", () => {
+  const registeredPacks = [];
+  const fakeCatalog = {
+    registerPublications() {},
+    unregisterPublications() {},
+    registerPackProvider(_id, packMap) {
+      registeredPacks.push(packMap);
+      return () => true;
+    },
+    unregisterPackProvider() {
+      return true;
+    },
+  };
+  const bridge = createTruesightPackBridge({
+    providerId: "test-delivery",
+    getTruesightCatalog: () => fakeCatalog,
+  });
+
+  const coldMeta = {
+    id: "cold-mod.spells",
+    name: "spells",
+    label: "Cold Spells",
+    type: "Item",
+    flags: { dnd5e: { sourceBook: "PHB" } },
+  };
+  const fallbackMeta = {
+    id: "np.spells",
+    name: "spells",
+    label: "NP Spells",
+    type: "Item",
+  };
+  const invalidMeta = {
+    id: "hot.spells",
+    name: "spells",
+    label: "Hot Spells",
+    type: "Item",
+    flags: { custom: true },
+  };
+
+  bridge.sync({
+    enabled: true,
+    packs: [
+      {
+        collection: "cold-mod.spells",
+        documentName: "Item",
+        title: "Cold Spells",
+        isVisible: () => true,
+        delivery: "cold",
+        metadata: coldMeta,
+        index: new Map(),
+      },
+      {
+        collection: "np.spells",
+        documentName: "Item",
+        title: "NP Spells",
+        isVisible: () => true,
+        delivery: "fallback",
+        metadata: fallbackMeta,
+        index: new Map(),
+      },
+      {
+        collection: "hot.spells",
+        documentName: "Item",
+        title: "Hot Spells",
+        isVisible: () => true,
+        delivery: /** @type {any} */ ("invalid"),
+        metadata: invalidMeta,
+        index: new Map(),
+      },
+    ],
+  });
+
+  const map = registeredPacks[0];
+  assert.equal(map.get("cold-mod.spells").metadata.flags.truesight.delivery, "cold");
+  assert.deepEqual(map.get("cold-mod.spells").metadata.flags.dnd5e, { sourceBook: "PHB" });
+  assert.equal(coldMeta.flags.truesight, undefined);
+
+  assert.equal(map.get("np.spells").metadata.flags.truesight.delivery, "fallback");
+  assert.equal("flags" in fallbackMeta, false);
+
+  assert.equal(map.get("hot.spells").metadata, invalidMeta);
+  assert.equal(invalidMeta.flags.custom, true);
+});

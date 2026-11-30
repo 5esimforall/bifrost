@@ -106,11 +106,14 @@ export interface TruesightCatalogApiLike {
   unregisterPublications?: (providerId: string) => unknown;
 }
 
+export type VirtualPackDelivery = "cold" | "fallback";
+
 export interface VirtualPackSpec {
   collection: string;
   documentName: string;
   title: string;
   isVisible: () => boolean;
+  delivery?: VirtualPackDelivery;
   metadata: {
     id: string;
     name: string;
@@ -118,7 +121,11 @@ export interface VirtualPackSpec {
     type: string;
     packageType?: string;
     packageName?: string;
-    flags?: Record<string, unknown>;
+    flags?: Record<string, unknown> & {
+      truesight?: {
+        delivery?: VirtualPackDelivery;
+      };
+    };
   };
   index: Map<string, Record<string, unknown>>;
   getDocument?: (docId: string) => Promise<unknown>;
